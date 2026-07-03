@@ -53,6 +53,7 @@ class Product(BaseModel):
     stock: int = Field(..., description="Количество товара на складе")
     category_id: int = Field(..., description="ID категории")
     is_active: bool = Field(..., description="Активность товара")
+    rating: float = Field(..., description="Рейтинг продукта")
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -83,6 +84,7 @@ class ReviewCreate(BaseModel):
 
 class Review(BaseModel):
     id: int = Field(..., description="ID отзыва")
+    user_id: int = Field(..., description="ID Пользователя")
     product_id: int = Field(..., description="ID продукта")
     comment: str | None = Field(default="", description="Комментарий к заказу")
     comment_date: datetime = Field(default=datetime.now, description="Дата и время оставление отзыва")

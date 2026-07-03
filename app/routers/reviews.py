@@ -34,7 +34,7 @@ async def get_all_reviews(db: AsyncSession = Depends(get_async_db)):
     reviews = await db.scalars(select(ReviewModel).where(ReviewModel.is_active == True))
     return reviews.all()
 
-@router.post("/")
+@router.post("/", response_model=Review, status_code=status.HTTP_201_CREATED)
 async def create_new_review(
         review: ReviewCreate,
         db: AsyncSession = Depends(get_async_db),
